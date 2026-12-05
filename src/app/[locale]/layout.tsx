@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { getContent, isLocale, locales } from '@/content';
 import { SideControls } from '@/components/SideControls';
 import { SiteHeader } from '@/components/SiteHeader';
+import { NarrowScreen } from '@/components/NarrowScreen';
 import { Help } from '@/help/Help';
 import { Intercom } from '@/intercom/Intercom';
 import { LANDING_LEVEL } from '@/scene/layout';
@@ -52,12 +53,15 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
   return (
     <html lang={locale} className={`${literata.variable} ${golos.variable}`}>
       <body data-camera="overview" data-level={LANDING_LEVEL}>
-        <SiteHeader />
-        <Help />
-        {children}
-        <SideControls />
-        <Scene />
-        <Intercom />
+        <div className="wide-screen">
+          <SiteHeader />
+          <Help />
+          {children}
+          <SideControls />
+          <Scene />
+          <Intercom />
+        </div>
+        <NarrowScreen locale={locale} />
         <Analytics />
       </body>
     </html>

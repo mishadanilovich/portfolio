@@ -20,6 +20,12 @@ body:has([data-room]) {
   background: var(--color-wall);
 }
 
+@media (width < 1440px) {
+  .wide-screen {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --shift: 0;

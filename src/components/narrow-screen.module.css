@@ -1,0 +1,74 @@
+.screen {
+  display: none;
+}
+
+@media (width < 1440px) {
+  .screen {
+    display: grid;
+    min-height: 100svh;
+    padding: 32px 20px;
+    align-content: center;
+    justify-items: center;
+    gap: 20px;
+    background: var(--color-paper);
+    color: var(--color-text);
+    text-align: center;
+  }
+}
+
+.house {
+  width: 96px;
+  height: 104px;
+}
+
+.screen h1 {
+  font: 500 clamp(24px, 4vw, 36px) / 1.2 var(--font-display);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (width < 1440px) and (prefers-reduced-motion: no-preference) {
+  .storey,
+  .roof {
+    animation: build 6s ease-out infinite both;
+    animation-delay: var(--arrival, 0s);
+  }
+
+  .house > g:nth-of-type(2) {
+    --arrival: 0.45s;
+  }
+
+  .house > g:nth-of-type(3) {
+    --arrival: 0.9s;
+  }
+
+  .roof {
+    --arrival: 1.35s;
+  }
+}
+
+@keyframes build {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  12%,
+  68% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  78%,
+  99% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}

@@ -63,20 +63,11 @@
 }
 
 .dusk {
-  background: linear-gradient(
-    180deg,
-    var(--color-sky-bottom-top) 47.37%,
-    var(--color-sky-bottom-mid) 76.32%,
-    var(--color-sky-bottom-end) 100%
-  );
+  background: var(--color-sky-bottom-top);
 }
 
 .day {
-  background: linear-gradient(
-    180deg,
-    var(--color-sky-top-start) 0.12%,
-    var(--color-sky-top-end) 52.75%
-  );
+  background: var(--color-sky-top-start);
 }
 
 .day-group {

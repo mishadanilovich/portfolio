@@ -17,6 +17,7 @@ const floorAria = (floor: number) => {
 };
 
 async function zoomIn(page: Page) {
+  await expect(page.locator('body')).toHaveAttribute('data-focus', 'entrance');
   await page.mouse.move(720, 450);
   await page.mouse.wheel(0, -400);
   await expect(page.locator('body')).toHaveAttribute('data-camera', 'focus');
@@ -55,7 +56,7 @@ test('этаж открывает квартиру и возвращает к д
 
   await expect(page).toHaveURL(/\/ru\/floor\/3$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(ru.floors[1]?.title ?? '');
-  await expect(page.locator('main')).toHaveAttribute('data-room', '3');
+  await expect(page.getByRole('main')).toHaveAttribute('data-room', '3');
 
   await page.getByRole('link', { name: scene.exitHouse }).click();
 
@@ -108,6 +109,6 @@ test.describe('reduced motion', () => {
     await zoomIn(page);
     await enterFloor(page, 3);
 
-    await expect(page.locator('main')).toHaveAttribute('data-room', '3');
+    await expect(page.getByRole('main')).toHaveAttribute('data-room', '3');
   });
 });
